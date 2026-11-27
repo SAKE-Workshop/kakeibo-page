@@ -4,17 +4,17 @@ import type { Transaction } from "./transactions";
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const useAddTransactions = () => {
-  const [isLosding, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
   const addTransaction = async (transaction: Omit<Transaction, "id">) => {
     try {
       setIsLoading(true);
       setError(null);
-      const respones = await fetch("${BASE_URL}/transactions", {
+      const response = await fetch(`${BASE_URL}/transactions`, {
         method: "POST",
         headers: {
-          "Countent-Type": "application/json",
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           item: transaction.item,
@@ -23,7 +23,7 @@ export const useAddTransactions = () => {
         }),
       });
 
-      if (!respones.ok) {
+      if (!response.ok) {
         throw new Error("取引の追加に失敗しました");
       }
     } catch (err) {
@@ -54,7 +54,7 @@ export const useAddTransactions = () => {
   };
 
   return {
-    isLosding,
+    isLoading,
     error,
     addTransaction,
     createTransactionData,

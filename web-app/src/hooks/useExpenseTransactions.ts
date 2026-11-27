@@ -11,10 +11,10 @@ export const useExpenseTransactions = (): TransactionsHooks => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch("${BASE_URL}/transactions?type=expense");
+      const response = await fetch(`${BASE_URL}/transactions?type=expense`);
 
       if (!response.ok) {
-        throw new Error("収入データの取得に失敗しました");
+        throw new Error("支出データの取得に失敗しました");
       }
       const data = (await response.json()) as TransactionListInfo;
       setExpenseList(data);

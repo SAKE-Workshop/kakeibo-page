@@ -11,7 +11,7 @@ export const useIncomeTransactions = (): TransactionsHooks => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch("${BASE_URL}/transactions?type=income");
+      const response = await fetch(`${BASE_URL}/transactions?type=income`);
 
       if (!response.ok) {
         throw new Error("収入データの取得に失敗しました");
