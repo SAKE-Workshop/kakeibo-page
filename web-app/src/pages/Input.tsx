@@ -11,10 +11,12 @@ import {
 } from "@chakra-ui/react";
 import React from "react";
 import { useNavigate } from "react-router";
+import { useAddTransactions } from "../hooks/useAddTransactions";
 
 type TransactionType = "income" | "expense";
 
 function InputPage() {
+  const { addTransaction, createTransactionData } = useAddTransactions();
   const [transactionType, setTransactionType] =
     React.useState<TransactionType>("expense");
   const [item, setItem] = React.useState("");
@@ -23,24 +25,31 @@ function InputPage() {
 
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const onCancel = () => {
+    navigate("/");
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    let adjustedAmount = parseFloat(amount);
+    let adjustedAmount = Number(amount);
     if (transactionType === "expense" && adjustedAmount > 0) {
       adjustedAmount = -adjustedAmount;
     }
 
-    console.log({
+    const transactionData = createTransactionData(
+      transactionType,
       item,
       adjustedAmount,
       date,
-    });
+    );
 
-    navigate("/");
-  };
-
-  const onCancel = () => {
-    navigate("/");
+    try {
+      await addTransaction(transactionData);
+      navigate("/");
+    } catch (err) {
+      alert("取引の追加に失敗しました");
+      console.error(err);
+    }
   };
 
   return (
