@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { Transaction } from "./transactions";
-
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+import { API_BASE_URL } from "./api";
 
 export const useAddTransactions = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -11,7 +10,7 @@ export const useAddTransactions = () => {
     try {
       setIsLoading(true);
       setError(null);
-      const response = await fetch(`${BASE_URL}/transactions`, {
+      const response = await fetch(`${API_BASE_URL}/transactions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -24,15 +23,28 @@ export const useAddTransactions = () => {
       });
 
       if (!response.ok) {
-        throw new Error("取引の追加に失敗しました");
+        const responseBody: unknown = await response.json().catch(() => null);
+        const message =
+          typeof responseBody === "object" &&
+          responseBody !== null &&
+          "message" in responseBody &&
+          typeof responseBody.message === "string"
+            ? responseBody.message
+            : `HTTP ${response.status}`;
+        throw new Error(`取引の追加に失敗しました: ${message}`);
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err
-          : new Error("取引の追加中にエラーが発生しました"),
-      );
-      throw err;
+      const requestError =
+        err instanceof TypeError
+          ? new Error(
+              "バックエンドに接続できません。backend を起動し、localhost:3000 で待ち受けているか確認してください。",
+              { cause: err },
+            )
+          : err instanceof Error
+            ? err
+            : new Error("取引の追加中にエラーが発生しました");
+      setError(requestError);
+      throw requestError;
     } finally {
       setIsLoading(false);
     }

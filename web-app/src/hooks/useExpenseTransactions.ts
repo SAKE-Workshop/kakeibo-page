@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import type { TransactionListInfo, TransactionsHooks } from "./transactions";
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+import { API_BASE_URL } from "./api";
 
 export const useExpenseTransactions = (): TransactionsHooks => {
   const [expenseList, setExpenseList] = useState<TransactionListInfo>();
@@ -11,7 +11,7 @@ export const useExpenseTransactions = (): TransactionsHooks => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch(`${BASE_URL}/transactions?type=expense`);
+      const response = await fetch(`${API_BASE_URL}/transactions?type=expense`);
 
       if (!response.ok) {
         throw new Error("支出データの取得に失敗しました");

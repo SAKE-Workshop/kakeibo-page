@@ -7,6 +7,7 @@ import {
   HStack,
   Input,
   RadioGroup,
+  Text,
   VStack,
 } from "@chakra-ui/react";
 import React from "react";
@@ -16,7 +17,8 @@ import { useAddTransactions } from "../hooks/useAddTransactions";
 type TransactionType = "income" | "expense";
 
 function InputPage() {
-  const { addTransaction, createTransactionData } = useAddTransactions();
+  const { addTransaction, createTransactionData, error, isLoading } =
+    useAddTransactions();
   const [transactionType, setTransactionType] =
     React.useState<TransactionType>("expense");
   const [item, setItem] = React.useState("");
@@ -46,9 +48,8 @@ function InputPage() {
     try {
       await addTransaction(transactionData);
       navigate("/");
-    } catch (err) {
-      alert("取引の追加に失敗しました");
-      console.error(err);
+    } catch {
+      // The hook exposes the request error below.
     }
   };
 
@@ -89,6 +90,7 @@ function InputPage() {
               <Input
                 placeholder="項目を入力してください"
                 value={item}
+                required
                 maxLength={20}
                 onChange={(e) => setItem(e.target.value)}
               />
@@ -99,8 +101,9 @@ function InputPage() {
                 type="number"
                 placeholder="金額を入力してください"
                 value={amount}
+                required
                 onChange={(e) => setAmount(e.target.value)}
-                min={0}
+                min={1}
               />
             </Field.Root>
             <Field.Root required>
@@ -108,9 +111,15 @@ function InputPage() {
               <Input
                 type="date"
                 value={date}
+                required
                 onChange={(e) => setDate(e.target.value)}
               />
             </Field.Root>
+            {error && (
+              <Text role="alert" color="red.600">
+                {error.message}
+              </Text>
+            )}
             <HStack width="sm" mt={4} gap={3}>
               <Button
                 type="button"
@@ -127,6 +136,8 @@ function InputPage() {
                 colorPalette="teal"
                 flex={1}
                 fontWeight="bold"
+                loading={isLoading}
+                disabled={isLoading}
               >
                 登録
               </Button>
