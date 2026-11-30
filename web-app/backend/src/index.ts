@@ -1,4 +1,3 @@
-import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { env } from "./env.js";
@@ -6,11 +5,12 @@ import { Client } from "pg";
 
 // PostgreSQLクライアントの初期化
 const client = new Client({
-  host: "localhost",
-  port: 5432,
-  database: "kakeibo_db",
-  user: "postgres",
-  password: "08220826",
+  host: env.DATABASE_HOST,
+  port: env.DATABASE_PORT,
+  database: env.DATABASE_NAME,
+  user: env.DATABASE_USER,
+  password: env.DATABASE_PASSWORD,
+  ssl: { rejectUnauthorized: false },
 });
 
 // データベース接続
@@ -147,12 +147,4 @@ app.post("/transactions", async (c) => {
   return c.json(newTransaction, 201); // ステータスコード201で返却
 });
 
-serve(
-  {
-    fetch: app.fetch,
-    port: 3000,
-  },
-  (info) => {
-    console.log(`Server is running on http://localhost:${info.port}`);
-  },
-);
+export default app;
