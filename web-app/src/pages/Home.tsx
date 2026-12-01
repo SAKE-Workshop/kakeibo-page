@@ -3,24 +3,24 @@ import {
   Card,
   Container,
   Flex,
+  Heading,
   Grid,
   GridItem,
-  Heading,
 } from "@chakra-ui/react";
-import { FaPlus } from "react-icons/fa";
 import {
-  RecentIncomeTransactionList,
   RecentExpenseTransactionList,
-} from "../components/TransactionList";
-import { Header } from "../components/Header";
+  RecentIncomeTransactionList,
+} from "@/components/TransactionList";
+import { FaPlus } from "react-icons/fa";
+import { Header } from "@/components/Header";
 import { useNavigate } from "react-router";
 
 function Home() {
   const navigate = useNavigate();
+
   return (
     <>
       <Header />
-
       <Container as="main" maxW="4xl" py={6}>
         <Grid templateColumns="repeat(2, 1fr)" gap={6}>
           <GridItem colSpan={2}>

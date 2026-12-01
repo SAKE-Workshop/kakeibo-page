@@ -1,4 +1,4 @@
-import { Header } from "../components/Header";
+import { Header } from "@/components/Header";
 import {
   Button,
   Center,
@@ -7,7 +7,6 @@ import {
   HStack,
   Input,
   RadioGroup,
-  Text,
   VStack,
 } from "@chakra-ui/react";
 import React from "react";
@@ -17,27 +16,22 @@ import { useAddTransactions } from "../hooks/useAddTransactions";
 type TransactionType = "income" | "expense";
 
 function InputPage() {
-  const { addTransaction, createTransactionData, error, isLoading } =
-    useAddTransactions();
+  const { addTransaction, createTransactionData } = useAddTransactions();
   const [transactionType, setTransactionType] =
     React.useState<TransactionType>("expense");
+
   const [item, setItem] = React.useState("");
   const [amount, setAmount] = React.useState("");
   const [date, setDate] = React.useState("");
 
   const navigate = useNavigate();
 
-  const onCancel = () => {
-    navigate("/");
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    let adjustedAmount = Number(amount);
-    if (transactionType === "expense" && adjustedAmount > 0) {
-      adjustedAmount = -adjustedAmount;
-    }
+    // amountを数値に変換
+    const adjustedAmount = Number(amount);
 
+    // 送信データを作成
     const transactionData = createTransactionData(
       transactionType,
       item,
@@ -45,18 +39,26 @@ function InputPage() {
       date,
     );
 
+    // データを送信
     try {
       await addTransaction(transactionData);
+      // 登録成功後はトップページへ遷移
       navigate("/");
-    } catch {
-      // The hook exposes the request error below.
+    } catch (err) {
+      alert("取引の追加に失敗しました");
+      console.error(err);
     }
+  };
+
+  const onCancel = () => {
+    // トップページへ遷移
+    navigate("/");
   };
 
   return (
     <>
       <Header />
-      <Container maxW="md" py={6}>
+      <Container as="main" maxW="4xl" py={6}>
         <Center>
           <VStack
             maxW="xl"
@@ -65,6 +67,7 @@ function InputPage() {
             as="form"
             onSubmit={handleSubmit}
           >
+            {/* 支出・収入の選択ボタン */}
             <RadioGroup.Root
               defaultValue="expense"
               onValueChange={(e) =>
@@ -85,41 +88,38 @@ function InputPage() {
               </HStack>
             </RadioGroup.Root>
 
+            {/* フォーム部分 */}
             <Field.Root required>
               <Field.Label>項目</Field.Label>
               <Input
                 placeholder="項目を入力してください"
                 value={item}
-                required
                 maxLength={20}
                 onChange={(e) => setItem(e.target.value)}
               />
             </Field.Root>
+
             <Field.Root required>
               <Field.Label>金額</Field.Label>
               <Input
                 type="number"
                 placeholder="金額を入力してください"
                 value={amount}
-                required
                 onChange={(e) => setAmount(e.target.value)}
-                min={1}
+                min="0"
               />
             </Field.Root>
+
             <Field.Root required>
               <Field.Label>日付</Field.Label>
               <Input
                 type="date"
                 value={date}
-                required
                 onChange={(e) => setDate(e.target.value)}
               />
             </Field.Root>
-            {error && (
-              <Text role="alert" color="red.600">
-                {error.message}
-              </Text>
-            )}
+
+            {/* 登録・キャンセルボタン */}
             <HStack width="sm" mt={4} gap={3}>
               <Button
                 type="button"
@@ -136,8 +136,6 @@ function InputPage() {
                 colorPalette="teal"
                 flex={1}
                 fontWeight="bold"
-                loading={isLoading}
-                disabled={isLoading}
               >
                 登録
               </Button>
