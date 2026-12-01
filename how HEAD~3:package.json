@@ -1,0 +1,97 @@
+[33mcommit e2c981f20adae83f66f1b38d1710858e88e34461[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Tue Dec 1 13:55:21 2026 +0900
+
+    Fix package.json location and clean up root directory
+
+ package.json         | 8 [31m--------[m
+ web-app/package.json | 3 [32m+++[m
+ 2 files changed, 3 insertions(+), 8 deletions(-)
+
+[33mcommit 3efb4f700ce091be47cb74e533b9cf4ad23fa8b8[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Tue Dec 1 13:45:14 2026 +0900
+
+    Add vite to devDependencies
+
+ package.json | 3 [32m+++[m
+ 1 file changed, 3 insertions(+)
+
+[33mcommit ef9bdc1375396d7313202ef4f7527e156017156b[m
+Merge: 2f76d46 f3601d5
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Tue Dec 1 13:07:50 2026 +0900
+
+    Merge branch 'master' of https://github.com/SAKE-Workshop/kakeibo-page
+    
+    wq
+    cd '/home/sake_koubou/Projects/KAKEIBO-APP'
+
+[33mcommit 2f76d46ea3dd9cfade3f44aa5250edd46dcb3c8d[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Tue Dec 1 13:01:10 2026 +0900
+
+    完成
+
+ {web-app/backend => backend}/package.json | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+[33mcommit 5e78c737b06d05587d5a9af3c80a57d9042365de[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Mon Nov 30 18:23:07 2026 +0900
+
+    backend-5.5
+
+ package.json | 33 [32m+[m[31m--------------------------------[m
+ 1 file changed, 1 insertion(+), 32 deletions(-)
+
+[33mcommit 8d46444ad5c9b77a9c910ca82b8bb7a096ea8185[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Mon Nov 30 18:21:25 2026 +0900
+
+    back-end-5.0
+
+ node_modules/@types/node/package.json  | 140 [31m--------------------------------------------[m
+ node_modules/undici-types/package.json |  55 [31m-----------------[m
+ package.json                           |   5 [31m--[m
+ web-app/package.json                   |  33 [32m+[m[31m----------[m
+ 4 files changed, 1 insertion(+), 232 deletions(-)
+
+[33mcommit 6e5e9d08659953f9969fba4af66b15d84bf578c8[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Mon Nov 30 18:12:36 2026 +0900
+
+    back-end-3.0
+
+ node_modules/@types/node/package.json  | 140 [32m++++++++++++++++++++++++++++++++++++++++++++[m
+ node_modules/undici-types/package.json |  55 [32m+++++++++++++++++[m
+ package.json                           |   5 [32m++[m
+ 3 files changed, 200 insertions(+)
+
+[33mcommit bf651db76529c1630b5cddebc7bd3e0d350b74df[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Mon Nov 30 17:49:23 2026 +0900
+
+    backend-2
+
+ web-app/package.json | 1 [32m+[m
+ 1 file changed, 1 insertion(+)
+
+[33mcommit 0c0a62b6a4783d336cdfd58e16eb8115b6c9ac36[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Mon Nov 30 17:19:47 2026 +0900
+
+    backend
+
+ package.json | 1 [32m+[m
+ 1 file changed, 1 insertion(+)
+
+[33mcommit fb9757ec40b8a40d96804399c96663452c32453b[m
+Author: sake_koubou <sake_koubou@LAPTOP-FSKC17MU.localdomain>
+Date:   Mon Nov 30 16:51:51 2026 +0900
+
+    backend
+
+ backend/package.json | 23 [32m+++++++++++++++++++++++[m
+ package.json         | 35 [32m+++++++++++++++++++++++++++++++++++[m
+ 2 files changed, 58 insertions(+)
